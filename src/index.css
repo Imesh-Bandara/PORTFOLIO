@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #090909;
+  --color-onyx: #121212;
+  --color-graphite: #181818;
+  --color-gold: #C5A46D;
+  --color-gold-light: #E2C99C;
+  --color-muted: #A1A1AA;
+
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-primary: #090909;
+    --bg-secondary: #121212;
+    --bg-card: #181818;
+    --accent-gold: #C5A46D;
+    --accent-gold-light: #E2C99C;
+    --text-primary: #FFFFFF;
+    --text-muted: #A1A1AA;
+  }
+
+  html {
+    background-color: #090909;
+    color: #FFFFFF;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #090909;
+    color: #FFFFFF;
+    overflow-x: clip;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #090909;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #27272A;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C5A46D;
+  }
+}
+
+.font-display {
+  font-family: "Outfit", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-serif-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #E2C99C 0%, #C5A46D 55%, #9B7B46 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-border-subtle {
+  border: 1px solid rgba(197, 164, 109, 0.22);
+}
+
+.gold-glow-hover:hover {
+  border-color: rgba(197, 164, 109, 0.55);
+  box-shadow: 0 20px 50px -24px rgba(197, 164, 109, 0.28);
+}
+
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
