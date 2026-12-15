@@ -46,18 +46,59 @@ const DevicePreview: React.FC<{
 
       <div
         className={`relative flex items-center justify-center p-4 ${
-          mode === 'mobile' ? 'min-h-[290px]' : 'min-h-[260px]'
+          mode === 'mobile' ? 'min-h-[300px]' : 'min-h-[270px]'
         }`}
       >
         {!imgFailed ? (
-          <img
-            src={src}
-            alt={`${project.title} ${mode} view`}
-            onError={() => setFailedSrc(src)}
-            className={`rounded-lg object-cover ${
-              mode === 'mobile' ? 'h-64 w-36 border border-white/15' : 'h-60 w-full'
-            }`}
-          />
+          project.isLogoCard ? (
+            <div
+              className={`relative flex flex-col items-center justify-between overflow-hidden rounded-xl border border-[#C5A46D]/30 bg-white p-4 shadow-lg ${
+                mode === 'mobile' ? 'h-64 w-44' : 'h-64 w-full'
+              }`}
+            >
+              <div className="flex w-full items-center justify-between">
+                <span className="rounded-full bg-[#090909] px-2.5 py-0.5 font-mono-tech text-[9px] uppercase tracking-[0.16em] text-[#E2C99C]">
+                  {project.status}
+                </span>
+                <span className="font-mono-tech text-[9px] font-semibold uppercase tracking-[0.16em] text-[#090909]/60">
+                  Brand &amp; Platform
+                </span>
+              </div>
+              <img
+                src={src}
+                alt={`${project.title} ${mode} visual`}
+                onError={() => setFailedSrc(src)}
+                className={`object-contain transition-transform duration-500 hover:scale-[1.03] ${
+                  mode === 'mobile' ? 'h-40 w-36' : 'h-44 w-auto max-w-[260px]'
+                }`}
+              />
+              <div className="w-full rounded-lg bg-[#090909] px-3 py-1.5 text-center font-mono-tech text-[9px] uppercase tracking-[0.18em] text-[#E2C99C]">
+                Educational Platform · YouTube API
+              </div>
+            </div>
+          ) : (
+            <div
+              className={`relative overflow-hidden rounded-xl border border-white/12 bg-[#121212] shadow-lg ${
+                mode === 'mobile' ? 'h-64 w-44' : 'h-64 w-full'
+              }`}
+            >
+              <img
+                src={src}
+                alt={`${project.title} ${mode} view`}
+                onError={() => setFailedSrc(src)}
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090909] via-transparent to-black/25" />
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#090909]/80 backdrop-blur-md px-3 py-2">
+                <span className="font-display text-xs font-bold text-white truncate">
+                  {project.title}
+                </span>
+                <span className="shrink-0 font-mono-tech text-[9px] uppercase tracking-[0.15em] text-[#C5A46D]">
+                  {project.number}
+                </span>
+              </div>
+            </div>
+          )
         ) : (
           <div
             className={`flex flex-col justify-between rounded-lg border border-dashed border-[#C5A46D]/35 bg-gradient-to-br from-[#181818] to-[#0d0d0d] p-5 ${

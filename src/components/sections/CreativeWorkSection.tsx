@@ -30,13 +30,19 @@ const AssetSlotCard: React.FC<{
 
   return (
     <div className="gsap-reveal-card gold-glow-hover overflow-hidden rounded-2xl border border-white/10 bg-[#121212] transition-all">
-      <div className="aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#090909]">
+      <div
+        className={`aspect-[16/10] overflow-hidden border-b border-white/10 ${
+          assetPath.includes('kuppilab-logo') ? 'bg-white p-4' : 'bg-[#090909]'
+        }`}
+      >
         {!failed ? (
           <img
             src={assetPath}
             alt={title}
             onError={() => setFailed(true)}
-            className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+            className={`h-full w-full transition-transform duration-500 hover:scale-[1.03] ${
+              assetPath.includes('kuppilab-logo') ? 'object-contain' : 'object-cover'
+            }`}
           />
         ) : (
           <div className="flex h-full flex-col justify-between p-5 bg-gradient-to-br from-[#181818] to-[#090909]">

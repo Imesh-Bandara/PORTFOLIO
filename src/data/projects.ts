@@ -22,6 +22,7 @@ export interface ProjectCaseStudy {
     repoIsPlaceholder?: boolean;
   };
   mockupTheme: 'kuppilab' | 'nd-apparel' | 'air-bc';
+  isLogoCard?: boolean;
 }
 
 export interface WebAppBuild {
@@ -61,8 +62,8 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
       { label: 'Iteration Loop', detail: 'Video pacing & topics refined using Studio retention insights' },
     ],
     assets: {
-      desktopScreenshot: '/assets/projects/kuppilab/desktop.png',
-      mobileScreenshot: '/assets/projects/kuppilab/mobile.png',
+      desktopScreenshot: '/assets/projects/kuppilab/kuppilab-logo.jpg',
+      mobileScreenshot: '/assets/projects/kuppilab/kuppilab-logo.jpg',
       secondaryVisuals: [
         {
           label: 'YouTube Video Thumbnails',
@@ -83,6 +84,7 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
       repoIsPlaceholder: true,
     },
     mockupTheme: 'kuppilab',
+    isLogoCard: true,
   },
   {
     number: '02',
@@ -111,8 +113,8 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
       { label: 'Production Ops', detail: 'Ongoing cPanel hosting, updates & uptime maintenance' },
     ],
     assets: {
-      desktopScreenshot: '/assets/projects/nd-apparel/desktop.png',
-      mobileScreenshot: '/assets/projects/nd-apparel/mobile.png',
+      desktopScreenshot: '/assets/projects/nd-apparel/desktop.jpg',
+      mobileScreenshot: '/assets/projects/nd-apparel/desktop.jpg',
       secondaryVisuals: [
         {
           label: 'Admin & Order Management View',
@@ -154,8 +156,8 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
       { label: 'Documentation', detail: 'Structured requirements & modular feature planning' },
     ],
     assets: {
-      desktopScreenshot: '/assets/projects/air-b-c/desktop.png',
-      mobileScreenshot: '/assets/projects/air-b-c/mobile.png',
+      desktopScreenshot: '/assets/projects/air-b-c/desktop.jpg',
+      mobileScreenshot: '/assets/projects/air-b-c/desktop.jpg',
       secondaryVisuals: [
         {
           label: 'System Architecture & Booking Flow',

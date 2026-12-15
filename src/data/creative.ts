@@ -151,8 +151,8 @@ export const CREATIVE_ASSET_SLOTS = [
   },
   {
     id: 'slot-platform',
-    title: 'KuppiLab Educational Platform UI',
-    assetPath: '/assets/projects/kuppilab/desktop.png',
-    caption: 'Drop your live KuppiLab website screenshot showing YouTube API video integration.',
+    title: 'KuppiLab Educational Platform',
+    assetPath: '/assets/projects/kuppilab/kuppilab-logo.jpg',
+    caption: 'Official KuppiLab brand emblem paired with live YouTube lesson integration.',
   },
 ];
